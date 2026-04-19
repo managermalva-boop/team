@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leader Alaa Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --primary-glow: #8c0019;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --topbar-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-theme {
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(140, 0, 25, 0.2);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --topbar-border: rgba(140, 0, 25, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Cairo', sans-serif; transition: background 0.4s, color 0.4s; min-height: 100vh; overflow-x: hidden; }
+
+        /* إضاءة نبيتي بالخلفية ثابتة */
+        body::before, body::after {
+            content: ''; position: fixed; width: 400px; height: 400px;
+            border-radius: 50%; filter: blur(120px); z-index: -1; opacity: 0.25;
+            background: var(--primary-glow); pointer-events: none;
+        }
+        body::before { top: -100px; right: -100px; }
+        body::after { bottom: -100px; left: -100px; }
+
+        /* توب بار شفاف 100% مع بلور وبوردر 1 بيكسل فقط */
+        .top-navbar {
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1000px; 
+            background: transparent; 
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--topbar-border);
+            border-radius: 20px; padding: 10px 25px; display: flex;
+            justify-content: space-between; align-items: center; z-index: 1000;
+            box-shadow: none; 
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .nav-brand img { height: 40px; border-radius: 8px; object-fit: contain; }
+        .nav-brand span { font-weight: 700; font-size: 1.2rem; color: #8c0019; }
+
+        .container { max-width: 1000px; margin: 120px auto 50px; padding: 0 20px; }
+
+        /* كروت زجاجية */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .glass-card {
+            background: var(--card-bg); backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 25px; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .clickable:hover { transform: translateY(-5px); border-color: #8c0019; box-shadow: 0 8px 30px rgba(140, 0, 25, 0.15); cursor: pointer; }
+
+        /* تنسيق النصوص المقسومة */
+        .q-split { display: flex; flex-direction: column; gap: 12px; }
+        .q-ar { text-align: right; font-weight: 700; font-size: 1.15rem; }
+        .q-en { text-align: left; direction: ltr; font-family: 'Poppins'; color: var(--text-muted); font-size: 0.95rem; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, #8c0019, transparent); margin: 5px 0; }
+
+        /* أزرار */
+        .btn {
+            background: #8c0019; color: white; border: none; padding: 10px 20px;
+            border-radius: 12px; cursor: pointer; font-family: 'Cairo'; font-weight: 600; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn-copy { background: transparent; border: 1px solid #8c0019; color: #8c0019; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-family: 'Cairo'; font-weight: 600; margin-top: 15px; width: 100%; transition: 0.3s; }
+        .btn-copy:hover { background: #8c0019; color: #fff; }
+        .btn-icon { background: transparent; border: 1px solid #8c0019; color: #8c0019; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .btn-icon:hover { background: #8c0019; color: #fff; }
+
+        .view { display: none; animation: fadeIn 0.4s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 10px 20px; border-radius: 30px; font-weight: bold; opacity: 0; transition: 0.3s; z-index: 9999; pointer-events: none; }
+        #toast.show { opacity: 1; bottom: 50px; }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <nav class="top-navbar">
+        <div class="nav-brand">
+            <img id="logo-img" src="" onerror="this.style.display='none'">
+            <span>Leader Alaa Guide</span>
+        </div>
+        <div>
+            <button class="btn-icon" onclick="toggleTheme()"><i class="fi fi-br-sun" id="theme-icon"></i></button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- شاشات العرض -->
+        <div id="cats-view" class="view active">
+            <div class="grid" id="cats-grid">جاري التحميل...</div>
+        </div>
+
+        <div id="questions-view" class="view">
+            <button class="btn" onclick="showView('cats-view')" style="margin-bottom: 25px;"><i class="fi fi-br-angle-right"></i> رجوع للأقسام</button>
+            <div id="questions-list" class="grid"></div>
+        </div>
+
+        <div id="ans-view" class="view">
+            <button class="btn" onclick="showView('questions-view')" style="margin-bottom: 25px;"><i class="fi fi-br-angle-right"></i> رجوع للقسم</button>
+            <div id="ans-content" class="glass-card" style="padding: 40px;"></div>
+        </div>
+    </div>
+
+    <div id="toast">تم النسخ بنجاح! ✔️</div>
+
+    <script>
+        const DATA_URL = "https://team.alaa-leader.workers.dev/data.json?v=" + Date.now(); 
+        let dbData = null;
+
+        async function init() {
+            try {
+                const res = await fetch(DATA_URL);
+                dbData = await res.json();
+                updateLogo();
+                renderCategories();
+            } catch (error) {
+                document.getElementById('cats-grid').innerHTML = "حدث خطأ في تحميل البيانات.";
+            }
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('cats-grid');
+            grid.innerHTML = '';
+            dbData.categories.forEach(cat => {
+                grid.innerHTML += `
+                    <div class="glass-card clickable" onclick="openCat('${cat.id}')">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">${cat.icon}</div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 5px;">${cat.titleAr}</h3>
+                        <p style="color: var(--text-muted); font-family: 'Poppins';">${cat.titleEn}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function openCat(id) {
+            const cat = dbData.categories.find(c => c.id === id);
+            const list = document.getElementById('questions-list');
+            list.innerHTML = '';
+            
+            if (cat.questions.length === 0) {
+                list.innerHTML = '<p style="color:var(--text-muted);">لا يوجد محتوى هنا بعد.</p>';
+            } else {
+                cat.questions.forEach(q => {
+                    // تحديد نوع العنصر: إذا كان قديم بدون نوع يتم اعتباره qna
+                    let itemType = q.itemType || (cat.type ? cat.type : 'qna');
+
+                    // إذا كان محتوى مباشر (كومنت)
+                    if (itemType === 'direct') {
+                        list.innerHTML += `
+                            <div class="glass-card q-split">
+                                <div class="q-ar" style="color:#8c0019; font-size:1.1rem; margin-bottom:5px;">📌 ${q.qAr}</div>
+                                <div class="q-ar" style="font-weight:normal; line-height:1.6;">${q.ansAr}</div>
+                                <div class="divider"></div>
+                                <div class="q-en" style="line-height:1.6;">${q.ansEn}</div>
+                                <button class="btn-copy" onclick='copyText(${JSON.stringify(q).replace(/'/g, "&apos;")})'><i class="fi fi-br-copy"></i> نسخ المحتوى</button>
+                            </div>
+                        `;
+                    } 
+                    // إذا كان سؤال وجواب (يفتح صفحة)
+                    else {
+                        list.innerHTML += `
+                            <div class="glass-card clickable q-split" onclick='openAns(${JSON.stringify(q).replace(/'/g, "&apos;")})'>
+                                <div class="q-ar"><i class="fi fi-br-interrogation" style="font-size:0.9rem; color:#8c0019;"></i> ${q.qAr}</div>
+                                <div class="divider"></div>
+                                <div class="q-en">${q.qEn}</div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+            showView('questions-view');
+        }
+
+        function openAns(q) {
+            document.getElementById('ans-content').innerHTML = `
+                <h2 style="color:#8c0019; margin-bottom: 10px;"><i class="fi fi-br-interrogation"></i> ${q.qAr}</h2>
+                <p style="margin-bottom:25px; color:var(--text-muted); direction:ltr; text-align:left; font-family:'Poppins';">${q.qEn}</p>
+                <div class="divider" style="margin: 30px 0; opacity: 0.5;"></div>
+                <div style="line-height: 1.9;">
+                    <p style="font-size:1.2rem; margin-bottom:20px;">${q.ansAr}</p>
+                    <p style="direction:ltr; text-align:left; color:var(--text-muted); font-family:'Poppins';">${q.ansEn}</p>
+                </div>
+                <button class="btn-copy" onclick='copyText(${JSON.stringify(q).replace(/'/g, "&apos;")})' style="margin-top: 30px;"><i class="fi fi-br-copy"></i> نسخ الإجابة</button>
+            `;
+            showView('ans-view');
+        }
+
+        function copyText(q) {
+            let copyMode = q.copyMode || 'both'; // للبيانات القديمة
+            let textToCopy = "";
+            if (copyMode === 'ar') { textToCopy = q.ansAr; }
+            else if (copyMode === 'en') { textToCopy = q.ansEn; }
+            else { textToCopy = q.ansAr + "\n\n" + q.ansEn; }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            });
+        }
+
+        function showView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-theme');
+            document.getElementById('theme-icon').className = body.classList.contains('light-theme') ? 'fi fi-br-moon' : 'fi fi-br-sun';
+            updateLogo();
+        }
+
+        function updateLogo() {
+            if(!dbData || !dbData.settings) return;
+            const isLight = document.body.classList.contains('light-theme');
+            const img = document.getElementById('logo-img');
+            img.src = isLight ? dbData.settings.logo_light : dbData.settings.logo_dark;
+            img.style.display = img.src ? 'block' : 'none';
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
